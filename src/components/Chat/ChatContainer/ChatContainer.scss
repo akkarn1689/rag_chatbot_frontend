@@ -1,0 +1,88 @@
+// src/components/Chat/ChatContainer/ChatContainer.scss
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.chat-container {
+  height: 100vh;
+  @include flex-column;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: $bg-primary;
+
+  @include mobile {
+    height: 100vh;
+    max-width: 100%;
+  }
+}
+
+.chat-header {
+  padding: $spacing-lg;
+  border-bottom: 1px solid $border-light;
+  background-color: $bg-primary;
+  text-align: center;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+
+  h1 {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+
+    @include mobile {
+      font-size: $font-size-xl;
+    }
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: $font-size-base;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+.chat-main {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.chat-footer {
+  padding: $spacing-lg;
+  border-top: 1px solid $border-light;
+  background-color: $bg-primary;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.error-banner {
+  @include flex-between;
+  background-color: $error-message-bg;
+  border: 1px solid $error-message-border;
+  padding: $spacing-md;
+  margin: $spacing-md;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  color: $error-color;
+
+  .error-close {
+    background: none;
+    border: none;
+    font-size: $font-size-lg;
+    cursor: pointer;
+    color: $error-color;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    @include flex-center;
+    border-radius: $radius-sm;
+
+    &:hover {
+      background-color: rgba($error-color, 0.1);
+    }
+  }
+}

@@ -1,0 +1,78 @@
+// src/components/Session/SessionControls/SessionControls.scss
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.session-controls {
+  @include flex-between;
+  padding: $spacing-md;
+  background-color: $bg-secondary;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-sm;
+    align-items: center;
+  }
+}
+
+.session-info {
+  color: $text-secondary;
+
+  .session-id {
+    font-family: monospace;
+    font-size: $font-size-xs;
+    background-color: $bg-tertiary;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-sm;
+  }
+}
+
+.clear-button {
+  @include button-secondary;
+  font-size: $font-size-sm;
+  gap: $spacing-xs;
+
+  &:hover:not(:disabled) {
+    color: $error-color;
+    border-color: $error-color;
+  }
+}
+
+.confirm-actions {
+  @include flex-center;
+  gap: $spacing-sm;
+
+  .confirm-text {
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin-right: $spacing-xs;
+  }
+
+  .confirm-yes, .confirm-no {
+    @include button-base;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: $radius-sm;
+    font-size: $font-size-lg;
+  }
+
+  .confirm-yes {
+    background-color: $success-color;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: darken($success-color, 10%);
+    }
+  }
+
+  .confirm-no {
+    background-color: $error-color;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: darken($error-color, 10%);
+    }
+  }
+}

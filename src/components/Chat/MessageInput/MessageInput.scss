@@ -1,0 +1,76 @@
+// src/components/Chat/MessageInput/MessageInput.scss
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.message-input {
+  width: 100%;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: $spacing-md;
+  background-color: $bg-primary;
+  border: 1px solid $border-medium;
+  border-radius: $radius-lg;
+  padding: $spacing-sm;
+  transition: border-color $transition-fast;
+
+  &:focus-within {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+
+  textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    font-size: $font-size-base;
+    line-height: 1.5;
+    padding: $spacing-sm;
+    background: transparent;
+    color: $text-primary;
+    min-height: 44px;
+    max-height: 120px;
+    overflow-y: auto;
+    @include custom-scrollbar;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+}
+
+.send-button {
+  @include button-primary;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  font-size: $font-size-lg;
+  min-width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  &:disabled {
+    background-color: $bg-tertiary;
+    color: $text-muted;
+  }
+}
+
+.input-error {
+  margin-top: $spacing-sm;
+  color: $error-color;
+  font-size: $font-size-sm;
+}
+
+.input-hint {
+  margin-top: $spacing-sm;
+  font-size: $font-size-xs;
+  color: $text-muted;
+  text-align: center;
+}

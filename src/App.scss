@@ -1,0 +1,14 @@
+// src/App.scss
+@import 'styles/variables';
+@import 'styles/mixins';
+
+.App {
+  min-height: 100vh;
+  background-color: $bg-secondary;
+  
+  @include mobile {
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
