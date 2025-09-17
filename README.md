@@ -1,70 +1,196 @@
-# Getting Started with Create React App
+# RAG-Powered News Chatbot - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React frontend for a news chatbot that uses Retrieval-Augmented Generation (RAG) to provide intelligent responses about recent news articles from The Guardian.
 
-## Available Scripts
+## 🚀 Live Demo
 
-In the project directory, you can run:
+- **Frontend App**: https://rag-chatbot-news.netlify.app/
 
-### `npm start`
+## ✨ Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Modern Chat Interface**: Clean, responsive design with smooth animations
+- **Real-time Typing Effect**: Animated bot responses for better user experience
+- **Session Management**: Persistent chat sessions across browser refreshes
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile
+- **Error Handling**: Comprehensive error boundaries and user feedback
+- **News-focused**: Specialized interface for news queries and responses
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠 Tech Stack
 
-### `npm test`
+- **Framework**: React 19.1.1
+- **Styling**: SCSS with custom design system
+- **HTTP Client**: Axios 1.12.2
+- **State Management**: React Hooks (useState, useEffect)
+- **Build Tool**: Create React App 5.0.1
+- **Session Management**: UUID 13.0.0
+- **Deployment**: Netlify
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📁 Project Structure
 
-### `npm run build`
+```
+src/
+├── components/
+│   ├── Chat/
+│   │   ├── ChatContainer/     # Main chat interface
+│   │   ├── MessageList/       # Message display component
+│   │   ├── MessageBubble/     # Individual message component
+│   │   ├── MessageInput/      # User input component
+│   │   └── TypingIndicator/   # Loading animation
+│   ├── Session/
+│   │   └── SessionControls/   # Session management UI
+│   └── common/
+│       ├── ErrorBoundary/     # Error handling
+│       └── Loading/           # Loading states
+├── hooks/
+│   ├── useChat.js            # Chat state management
+│   ├── useSession.js         # Session management
+│   └── useTypingEffect.js    # Typing animation logic
+├── services/
+│   ├── api.js                # Axios configuration
+│   ├── chatService.js        # Chat API calls
+│   └── sessionService.js     # Session management
+├── styles/
+│   ├── globals.scss          # Global styles
+│   ├── variables.scss        # SCSS variables
+│   ├── mixins.scss           # SCSS mixins
+│   └── reset.scss            # CSS reset
+├── utils/
+│   ├── constants.js          # App constants
+│   ├── helpers.js            # Utility functions
+│   └── formatters.js         # Data formatters
+├── App.jsx                   # Root component
+└── index.js                  # App entry point
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🔧 Installation & Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Node.js 18+
+- npm
 
-### `npm run eject`
+### Local Development
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/akkarn1689/rag-chatbot-frontend.git
+   cd rag-chatbot-frontend
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. **Environment Configuration**
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Update `.env` with your backend URL:
+   ```env
+   REACT_APP_API_BASE_URL=http://localhost:5000/api
+   REACT_APP_TYPING_SPEED=50
+   REACT_APP_SESSION_TIMEOUT=3600000
+   ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. **Start development server**
+   ```bash
+   npm start
+   ```
 
-## Learn More
+5. **Open in browser**
+   ```
+   http://localhost:3000
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔄 State Management
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Chat State Flow
+```
+User Input → useChat Hook → API Call → Response → UI Update
+```
 
-### Code Splitting
+### Session Management
+```
+Page Load → Check SessionStorage → Create/Restore Session → Sync with Backend
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Error Handling
+```
+API Error → Error Boundary → User Notification → Graceful Fallback
+```
 
-### Analyzing the Bundle Size
+## 🎭 Animations & Interactions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Typing Effect
+- Character-by-character animation for bot responses
+- Configurable speed (default: 50ms per character)
+- Cursor blinking animation
+- Smooth transitions
 
-### Making a Progressive Web App
+### Loading States
+- Typing indicator with animated dots
+- Button loading states
+- Progressive content loading
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Micro-interactions
+- Hover effects on interactive elements
+- Smooth transitions between states
+- Visual feedback for user actions
 
-### Advanced Configuration
+### Error Handling
+- Network error recovery
+- Rate limiting detection
+- Graceful degradation
+- User-friendly error messages
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🔧 Environment Variables
 
-### Deployment
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `REACT_APP_API_BASE_URL` | Backend API URL | http://localhost:5000/api |
+| `REACT_APP_TYPING_SPEED` | Typing animation speed (ms) | 50 |
+| `REACT_APP_SESSION_TIMEOUT` | Session timeout (ms) | 3600000 |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🛠 Development
 
-### `npm run build` fails to minify
+### Code Style
+- ESLint configuration for React
+- Prettier for code formatting
+- Husky for pre-commit hooks
+- Conventional commits
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### File Naming
+- Components: PascalCase (e.g., `MessageBubble.jsx`)
+- Hooks: camelCase with 'use' prefix (e.g., `useChat.js`)
+- Utilities: camelCase (e.g., `formatters.js`)
+- Styles: match component name (e.g., `MessageBubble.scss`)
+
+### SCSS Organization
+- Variables and mixins in `styles/` directory
+- Component styles co-located with components
+- Global styles for app-wide rules
+- BEM methodology for CSS classes
+
+## 🔍 Browser Support
+
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Follow code style guidelines
+4. Write tests for new features
+5. Update documentation
+6. Submit a pull request
+
+## 📞 Support
+
+- Create an issue for bugs or feature requests
+- Check browser console for client-side errors
+- Verify API connectivity with backend health endpoint
